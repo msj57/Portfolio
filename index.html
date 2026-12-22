@@ -3,354 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2318222e'/%3E%3Ctext x='50%25' y='50%25' dy='.05em' text-anchor='middle' dominant-baseline='central' font-family='Space Grotesk,Arial,sans-serif' font-weight='600' font-size='30' fill='%23eef1f5'%3EMS%3C/text%3E%3C/svg%3E">
-<title>Marcos Serrano — Inteligencia Artificial &amp; Big Data</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2318222e'/%3E%3Ctext x='50%25' y='50%25' dy='.05em' text-anchor='middle' dominant-baseline='central' font-family='Arial,sans-serif' font-weight='600' font-size='30' fill='%23eef1f5'%3EMS%3C/text%3E%3C/svg%3E">
+<title>Marcos Serrano | Inteligencia Artificial &amp; Big Data</title>
 <meta name="description" content="Marcos Serrano. Máster en Inteligencia Artificial y Big Data, Barcelona. Proyectos de NLP, MLOps, sistemas de recomendación y agentes LLM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@88..100,400..650&display=swap" rel="stylesheet">
+<script>
+/* Tema antes del primer pintado, para evitar el destello claro */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch(e){}
+  if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 <style>
-/* ============================================================
-   TOKENS — escala 4px · paleta papel/tinta · curvas propias
-   ============================================================ */
+/* Tokens */
 :root{
-  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem;
-  --s6:1.5rem; --s8:2rem;  --s12:3rem;  --s16:4rem; --s24:6rem; --s32:8rem;
-
-  /* Paleta "niebla fría" — gris azulado suave, tinta marina, acento azul acero */
+  color-scheme:light;
   --paper:#eef1f5;
-  --paper-2:#e4e9f0;
-  --ink:#18222e;          /* 14.3:1 sobre paper */
-  --ink-soft:#4e5d6e;     /* 6.9:1 sobre paper  */
-  --hairline:rgba(24,34,46,.16);
-  --hairline-strong:rgba(24,34,46,.5);
-  --accent:#1d4f91;       /* azul acero — 7.2:1 sobre paper */
+  --paper-2:#e0e6ee;
+  --ink:#18222e;
+  --ink-soft:#4a5868;
+  --line:#c3ccd7;
+  --accent:#1d4f91;
+  --on-accent:#fff;
+  --band:#1d4f91;
+  --band-soft:#d3e0f1;
 
-  --display:"Space Grotesk",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;
-  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-
-  --fs-hero:clamp(2.75rem, 1.2rem + 7.5vw, 6.5rem);
-  --fs-h2:clamp(2rem, 1.3rem + 3vw, 3.75rem);
-  --fs-h3:clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem);
-  --fs-stat:clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
-  --fs-body:1.0625rem;
-  --fs-small:.9375rem;
-  --fs-label:.75rem;
-
-  --ease-out:cubic-bezier(.22,1,.36,1);
-  --ease-swift:cubic-bezier(.4,0,.2,1);
-  --dur-s:180ms; --dur-m:420ms; --dur-l:800ms;
-
-  --shadow:none;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --gap:clamp(2rem,5vw,5rem);
+  --row:clamp(3.5rem,8vw,6rem);
 }
-
-/* ---- Tema oscuro ---- */
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --paper:#0f151c;
-  --paper-2:#161e28;
-  --ink:#e8edf3;          /* claro sobre fondo oscuro */
-  --ink-soft:#9aa9ba;
-  --hairline:rgba(232,237,243,.14);
-  --hairline-strong:rgba(232,237,243,.42);
-  --accent:#6ba3e8;       /* azul mas luminoso para contraste */
+  --paper-2:#1b2531;
+  --ink:#e8edf3;
+  --ink-soft:#a3b1c1;
+  --line:#2e3b4a;
+  --accent:#7aaeec;
+  --on-accent:#0f151c;
+  --band:#173a69;
+  --band-soft:#c3d5ec;
 }
-html{transition:background var(--dur-m) var(--ease-swift)}
-body{transition:background var(--dur-m) var(--ease-swift),color var(--dur-m) var(--ease-swift)}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:6rem}
-body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:var(--fs-body);
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-::selection{background:var(--ink);color:var(--paper)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font)}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{text-decoration-thickness:2px}
+ul,ol{list-style:none}
 
 :root[data-locale="es"] [data-lang="en"],
 :root[data-locale="en"] [data-lang="es"]{display:none !important}
 
-.wrap{max-width:78rem;margin-inline:auto;padding-inline:clamp(var(--s4),5vw,var(--s12))}
+.wrap{max-width:76rem;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.skip-link{position:absolute;left:1rem;top:-100%;z-index:100;background:var(--ink);color:var(--paper);padding:.5rem 1rem}
+.skip-link:focus{top:1rem}
 
-.skip-link{
-  position:absolute;left:var(--s4);top:-100%;z-index:100;
-  background:var(--ink);color:var(--paper);font-weight:600;font-size:var(--fs-small);
-  padding:var(--s2) var(--s4);
-  transition:top var(--dur-s) var(--ease-swift);
-}
-.skip-link:focus-visible{top:var(--s4)}
+h1,h2,h3{font-stretch:88%;font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* Cabecera */
+.site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+.brand{font-weight:650;text-decoration:none;white-space:nowrap}
+.site-nav{display:flex;align-items:center;gap:clamp(.875rem,2.5vw,1.75rem);font-size:.9375rem}
+.site-nav a,.site-nav button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;
+  color:var(--ink);background:none;border:0;font:inherit;text-decoration:none;cursor:pointer;
+}
+.site-nav a:hover,.lang-toggle:hover{text-decoration:underline;text-underline-offset:.35em}
+.theme-toggle{width:2.75rem;margin-right:-.75rem}
+.theme-toggle:hover{color:var(--accent)}
+.theme-toggle svg{width:1.2rem;height:1.2rem}
+.icon-sun,:root[data-theme="dark"] .icon-moon{display:none}
+:root[data-theme="dark"] .icon-sun{display:block}
+@media (max-width:40rem){.site-nav .nav-work{display:none}}
+@media (max-width:23rem){.site-nav a{display:none}}
 
-/* ============================================================
-   CABECERA
-   ============================================================ */
-.site-header{
-  position:sticky;top:0;z-index:50;
-  background:var(--paper);
-  border-bottom:1px solid var(--hairline);
-}
-.site-header .wrap{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:var(--s4);padding-block:var(--s4);
-}
-.brand{
-  font-family:var(--display);font-size:1.125rem;font-weight:600;
-  letter-spacing:-.01em;color:var(--ink);text-decoration:none;
-}
-.site-nav{display:flex;align-items:center;gap:clamp(var(--s3),3vw,var(--s8))}
-.site-nav a,.lang-toggle{
-  font-size:var(--fs-label);font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-soft);text-decoration:none;
-  background:none;border:none;cursor:pointer;font-family:var(--sans);
-  padding:var(--s1) 0;
-  transition:color var(--dur-s) var(--ease-swift);
-}
-.site-nav a:hover{color:var(--ink)}
-@media (max-width:40rem){.site-nav a{display:none}}
+/* Presentación */
+.hero{padding-block:clamp(3rem,8vw,6rem) var(--row)}
+.hero .wrap{display:grid;gap:var(--gap)}
+.hero h1{font-size:clamp(2.875rem,1.7rem + 5vw,5.25rem);line-height:1;letter-spacing:-.025em}
+.lead{font-size:clamp(1.375rem,1.15rem + 1vw,1.875rem);line-height:1.35;max-width:27em;margin-top:1.5rem;text-wrap:pretty}
+.intro{color:var(--ink-soft);max-width:34em;margin-top:1rem}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem;margin-top:2rem}
+.hero-links a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:550}
+.hero-links .button{background:var(--accent);color:var(--on-accent);padding-inline:1.25rem;border-radius:4px;text-decoration:none}
+.hero-links .button:hover{background:var(--ink);color:var(--paper)}
+.facts{align-self:end;font-size:.9375rem;line-height:1.5}
+.facts div{padding-block:.75rem;border-top:1px solid var(--line)}
+.facts div:last-child{padding-bottom:0}
+dt{color:var(--ink-soft)}
+.facts dd{font-weight:550}
+@media (min-width:60rem){.hero .wrap{grid-template-columns:minmax(0,1fr) 20rem}}
 
-/* Boton de idioma -- destacado con acento */
-.lang-toggle{
-  display:inline-flex;align-items:center;gap:var(--s2);
-  color:var(--accent);border:1px solid var(--accent);border-radius:999px;
-  padding:var(--s2) var(--s3);line-height:1;
-  transition:color var(--dur-s) var(--ease-swift),background var(--dur-s) var(--ease-swift);
-}
-.lang-toggle::before{content:"";width:.7em;height:.7em;border-radius:50%;border:1.5px solid currentColor;flex:none}
-.lang-toggle:hover,.lang-toggle:focus-visible{background:var(--accent);color:var(--paper)}
-
-/* Boton de tema nocturno */
-.theme-toggle{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:2.25rem;height:2.25rem;
-  color:var(--ink-soft);background:none;border:1px solid var(--hairline-strong);
-  border-radius:999px;cursor:pointer;padding:0;
-  transition:color var(--dur-s) var(--ease-swift),border-color var(--dur-s) var(--ease-swift);
-}
-.theme-toggle:hover,.theme-toggle:focus-visible{color:var(--ink);border-color:var(--ink)}
-.theme-toggle svg{width:1.05rem;height:1.05rem;display:block}
-/* sol visible en oscuro, luna visible en claro */
-.theme-toggle .icon-sun{display:none}
-:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
-:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
-
-/* Subrayado animado — solo transform, origen izquierdo */
-.u-line{position:relative}
-.u-line::after{
-  content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
-  background:currentColor;transform:scaleX(0);transform-origin:left;
-  transition:transform var(--dur-m) var(--ease-out);
-}
-.u-line:hover::after,.u-line:focus-visible::after{transform:scaleX(1)}
-
-/* ============================================================
-   ETIQUETAS EDITORIALES  ( — Proyectos )
-   ============================================================ */
-.label{
-  display:block;
-  font-size:var(--fs-label);font-weight:500;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--ink-soft);margin-bottom:var(--s6);
-}
-.label::before{content:"— ";color:var(--accent)}
-
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero{padding-block:clamp(var(--s16),12vh,var(--s32)) var(--s16);border-bottom:1px solid var(--hairline)}
-.hero-name{
-  display:inline-block;
-  font-family:var(--display);font-weight:600;
-  font-size:clamp(2rem,1rem + 4.5vw,4rem);
-  line-height:1;letter-spacing:-.03em;color:var(--ink);
-  margin-bottom:var(--s4);
-  padding-bottom:var(--s2);
-  border-bottom:3px solid var(--accent);
-}
-.hero h1{
-  font-family:var(--display);font-weight:500;
-  font-size:var(--fs-hero);line-height:1.04;letter-spacing:-.02em;
-  max-width:16ch;
-  margin-bottom:var(--s8);
-}
-.hero h1 em{font-style:normal;font-weight:500;color:var(--accent)}
-.hero-foot{
-  display:grid;gap:var(--s8);
-  grid-template-columns:1fr;
-  align-items:end;
-}
-@media (min-width:48rem){.hero-foot{grid-template-columns:minmax(0,52ch) 1fr}}
-.hero-foot p{color:var(--ink-soft);font-size:var(--fs-small);max-width:52ch}
-.hero-links{display:flex;flex-wrap:wrap;gap:var(--s6);justify-self:start}
-@media (min-width:48rem){.hero-links{justify-self:end}}
-.hero-links a{
-  color:var(--ink);text-decoration:none;font-size:var(--fs-small);font-weight:500;
-}
-
-/* ============================================================
-   CINTA DE TECNOLOGÍAS (marquee)
-   ============================================================ */
-.marquee{
-  border-bottom:1px solid var(--hairline);
-  overflow:hidden;padding-block:var(--s4);
-  user-select:none;
-}
-.marquee-track{
-  display:flex;gap:var(--s8);width:max-content;
-  animation:marquee 40s linear infinite;
-  will-change:transform;
-}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee span{
-  font-family:var(--display);font-size:1rem;font-weight:500;
-  letter-spacing:.04em;color:var(--ink-soft);
-  white-space:nowrap;
-}
-.marquee span::after{content:"—";margin-left:var(--s8);color:var(--hairline-strong)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ============================================================
-   CIFRAS
-   ============================================================ */
-.stats{border-bottom:1px solid var(--hairline)}
-.stats .wrap{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
-  padding-block:var(--s12);
-}
-.stat{padding:var(--s4) var(--s6) var(--s4) 0}
-.stat + .stat{border-left:1px solid var(--hairline);padding-left:var(--s6)}
-@media (max-width:48rem){
-  .stat + .stat{border-left:none;padding-left:0;border-top:1px solid var(--hairline);margin-top:var(--s4);padding-top:var(--s4)}
-  .stat{padding-right:0}
-}
-.stat strong{
-  display:block;font-family:var(--display);font-weight:500;
-  font-size:var(--fs-stat);line-height:1.05;letter-spacing:-.02em;
-}
-.stat span{font-size:var(--fs-small);color:var(--ink-soft)}
-
-/* ============================================================
-   SECCIONES
-   ============================================================ */
-section{padding-block:clamp(var(--s16),10vh,var(--s24))}
-h2{
-  font-family:var(--display);font-weight:500;
-  font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.02em;
-  max-width:22ch;margin-bottom:var(--s4);
-}
-.section-head{margin-bottom:clamp(var(--s12),8vh,var(--s16))}
-.section-head > p{color:var(--ink-soft);max-width:58ch}
-
-/* ============================================================
-   PROYECTOS — filas editoriales
-   ============================================================ */
-.project{
-  border-top:1px solid var(--hairline-strong);
-  padding-block:clamp(var(--s8),6vh,var(--s12));
-  display:grid;gap:var(--s8);
-  grid-template-columns:1fr;
-}
+/* Proyectos */
+.section-head{padding-bottom:2.5rem}
+h2{font-size:clamp(2rem,1.5rem + 2vw,3rem);line-height:1.1}
+.section-head p{color:var(--ink-soft);max-width:38em;margin-top:.75rem}
+.project{border-top:1px solid var(--line);padding-block:clamp(2.5rem,6vw,4.5rem);display:grid;gap:2rem var(--gap)}
+.project h3{font-size:clamp(1.75rem,1.4rem + 1.3vw,2.375rem);line-height:1.1}
+.project .sub{color:var(--ink-soft);margin-top:.5rem}
+.project .summary{font-size:1.125rem;max-width:36em;text-wrap:pretty}
+.meta{font-size:.9375rem;display:grid;gap:1.25rem;align-content:start}
+.results{display:grid;gap:1rem;color:var(--ink-soft);max-width:40em}
+.results strong{color:var(--ink);font-weight:600}
 @media (min-width:56rem){
-  .project{grid-template-columns:minmax(0,26rem) minmax(0,1fr);column-gap:clamp(var(--s8),6vw,var(--s24))}
+  .project{grid-template-columns:18rem minmax(0,1fr)}
+  .flow{grid-column:1/-1}
 }
-.project:last-of-type{border-bottom:1px solid var(--hairline-strong)}
+@media (max-width:55.99rem){.meta{order:1}}
 
-.project-id{
-  display:flex;align-items:baseline;gap:var(--s4);
-  margin-bottom:var(--s4);
+/* Recorrido de los datos: el bloque azul es el modelo o algoritmo */
+.flow{display:grid;gap:1.75rem;font-size:.9375rem;line-height:1.35}
+.flow li{position:relative;background:var(--paper-2);border-radius:4px;padding:.75rem 1rem;font-weight:550;display:flex;align-items:center}
+.flow li.model{background:var(--accent);color:var(--on-accent)}
+.flow li + li::before{
+  content:"↓";content:"↓" / "";position:absolute;left:1rem;top:-1.75rem;height:1.75rem;
+  display:grid;place-items:center;color:var(--ink-soft);
 }
-.project-num{
-  font-family:var(--display);font-weight:600;font-size:1rem;color:var(--accent);
-}
-.project-cat{
-  font-size:var(--fs-label);font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-soft);
-}
-.project h3{
-  font-family:var(--display);font-weight:500;
-  font-size:var(--fs-h3);line-height:1.12;letter-spacing:-.015em;
-  margin-bottom:var(--s4);
-}
-.project h3 small{
-  display:block;font-family:var(--sans);font-weight:400;
-  font-size:var(--fs-small);letter-spacing:0;color:var(--ink-soft);
-  margin-top:var(--s2);
-}
-.project-role{
-  font-size:var(--fs-small);color:var(--ink-soft);
-  max-width:34ch;
-}
-.project-role strong{color:var(--ink);font-weight:600}
-
-.project-body p{color:var(--ink-soft);max-width:62ch;margin-bottom:var(--s6)}
-.project-body p:first-child{color:var(--ink)}
-
-.results{list-style:none;margin-bottom:var(--s6)}
-.results li{
-  padding-block:var(--s3);
-  border-top:1px solid var(--hairline);
-  font-size:var(--fs-small);color:var(--ink-soft);
-  max-width:62ch;
-}
-.results li strong{color:var(--ink);font-weight:600}
-
-.stack{
-  font-size:var(--fs-label);font-weight:500;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-soft);line-height:2;
-}
-.stack i{font-style:normal;color:var(--hairline-strong);margin-inline:var(--s2)}
-
-/* ============================================================
-   CIERRE + CONTACTO
-   ============================================================ */
-.closing{border-top:1px solid var(--hairline);background:var(--paper-2)}
-.closing blockquote{
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(1.375rem,1rem + 1.8vw,2.125rem);
-  line-height:1.35;letter-spacing:-.01em;
-  max-width:30ch;
-}
-.closing blockquote em{font-style:normal;color:var(--accent)}
-.closing footer{margin-top:var(--s8);color:var(--ink-soft);font-size:var(--fs-small);max-width:52ch}
-
-.contact h2{max-width:none}
-.contact-mail{
-  display:inline-block;
-  font-family:var(--display);font-weight:500;
-  font-size:clamp(1.5rem,1rem + 2.5vw,2.75rem);
-  letter-spacing:-.01em;color:var(--ink);text-decoration:none;
-  margin-block:var(--s4) var(--s8);
-}
-.contact-meta{
-  display:flex;flex-wrap:wrap;gap:var(--s8);
-  font-size:var(--fs-small);color:var(--ink-soft);
-}
-.contact-meta a{color:var(--ink);text-decoration:none;font-weight:500}
-
-.site-footer{border-top:1px solid var(--hairline)}
-.site-footer .wrap{
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s4);
-  padding-block:var(--s8);
-  font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-soft);
+@media (min-width:62rem){
+  .flow{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2rem}
+  .flow li{min-height:4.5rem}
+  .flow li + li::before{content:"→";content:"→" / "";left:-2rem;top:0;width:2rem;height:100%}
 }
 
-/* ============================================================
-   ENTRADAS — solo opacity/transform
-   ============================================================ */
-.reveal{opacity:0;transform:translateY(24px)}
-.reveal.is-visible{
-  opacity:1;transform:translateY(0);
-  transition:opacity var(--dur-l) var(--ease-out),transform var(--dur-l) var(--ease-out);
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
-  .marquee-track{animation:none}
-  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
-}
+/* Contacto */
+.contact{background:var(--band);color:#fff;padding-block:var(--row)}
+.contact h2{max-width:18em}
+.contact p{color:var(--band-soft);margin-top:.75rem}
+.contact-mail{display:inline-block;font-size:clamp(1.25rem,.9rem + 1.8vw,2rem);font-weight:550;margin-block:2rem 1rem;overflow-wrap:anywhere}
+.contact ul{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+.contact li a{display:inline-flex;align-items:center;min-height:2.75rem}
+.site-footer{padding-block:1.5rem;font-size:.875rem;color:var(--ink-soft)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.site-header{position:static}.site-nav{display:none}.project{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -362,10 +155,10 @@ h2{
   <div class="wrap">
     <a class="brand" href="#top">Marcos Serrano</a>
     <nav class="site-nav" aria-label="Navegación principal">
-      <a class="u-line" href="#proyectos"><span data-lang="es">Proyectos</span><span data-lang="en">Work</span></a>
-      <a class="u-line" href="#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
-      <button class="lang-toggle" id="langToggle" type="button" aria-live="polite">
-        <span data-lang="es">English</span><span data-lang="en">Español</span>
+      <a class="nav-work" href="#proyectos"><span data-lang="es">Proyectos</span><span data-lang="en">Work</span></a>
+      <a href="#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+      <button class="lang-toggle" id="langToggle" type="button">
+        <span data-lang="es" lang="en">English</span><span data-lang="en" lang="es">Español</span>
       </button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar tema">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -377,95 +170,57 @@ h2{
 
 <main id="main">
 
-<!-- HERO -->
+<!-- PRESENTACIÓN -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap">
-    <span class="label">
-      <span data-lang="es">Inteligencia Artificial &amp; Big Data · Barcelona</span>
-      <span data-lang="en">Artificial Intelligence &amp; Big Data · Barcelona</span>
-    </span>
-    <p class="hero-name">Marcos Serrano</p>
-    <h1 id="hero-title">
-      <span data-lang="es">Sistemas de IA que llegan a <em>producción</em>, no a un notebook.</span>
-      <span data-lang="en">AI systems that reach <em>production</em>, not just a notebook.</span>
-    </h1>
-    <div class="hero-foot">
-      <p>
-        <span data-lang="es">Máster en Inteligencia Artificial y Big Data (STUCOM, Barcelona), con experiencia previa en cloud. Diseño y construcción del ciclo completo: datos, entrenamiento, despliegue y producto.</span>
-        <span data-lang="en">Master's in Artificial Intelligence and Big Data (STUCOM, Barcelona), with prior cloud experience. Design and build of the full cycle: data, training, deployment and product.</span>
-      </p>
+    <div>
+      <h1 id="hero-title">Marcos Serrano</h1>
+      <p class="lead"><span data-lang="es">Entreno, evalúo y despliego modelos de machine learning de principio a fin.</span><span data-lang="en">I train, evaluate and deploy machine learning models end to end.</span></p>
+      <p class="intro"><span data-lang="es">Vengo de administrar sistemas cloud, y esa base es la que me permite llevar los modelos a producción.</span><span data-lang="en">I come from cloud systems administration, and that background is what lets me take models to production.</span></p>
       <div class="hero-links">
-        <a class="u-line" href="https://github.com/msj57" rel="noopener">GitHub</a>
-        <a class="u-line" href="https://linkedin.com/in/marcosserranoj" rel="noopener">LinkedIn</a>
-        <a class="u-line" href="#proyectos"><span data-lang="es">Ver proyectos ↓</span><span data-lang="en">View work ↓</span></a>
+        <a class="button" href="#proyectos"><span data-lang="es">Ver proyectos</span><span data-lang="en">View projects</span></a>
+        <a href="https://github.com/msj57" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/marcosserranoj" rel="noopener">LinkedIn</a>
       </div>
     </div>
+    <dl class="facts">
+      <div><dt><span data-lang="es">Busco</span><span data-lang="en">Looking for</span></dt><dd><span data-lang="es">Primera oportunidad en Machine Learning</span><span data-lang="en">First opportunity in Machine Learning</span></dd></div>
+      <div><dt><span data-lang="es">Ahora</span><span data-lang="en">Now</span></dt><dd><span data-lang="es">Administrador de sistemas cloud en AWERTY, Barcelona</span><span data-lang="en">Cloud systems administrator at AWERTY, Barcelona</span></dd></div>
+      <div><dt><span data-lang="es">Formación</span><span data-lang="en">Education</span></dt><dd><span data-lang="es">Máster en IA y Big Data, STUCOM, 2025–2026</span><span data-lang="en">Master's in AI &amp; Big Data, STUCOM, 2025–2026</span></dd></div>
+      <div><dt><span data-lang="es">Herramientas</span><span data-lang="en">Tools</span></dt><dd>Python, PyTorch, LangChain, Docker, Azure, AWS</dd></div>
+      <div><dt><span data-lang="es">Idiomas</span><span data-lang="en">Languages</span></dt><dd><span data-lang="es">Español y catalán nativos, inglés C1</span><span data-lang="en">Native Spanish and Catalan, C1 English</span></dd></div>
+    </dl>
   </div>
 </section>
-
-<!-- MARQUEE -->
-<aside class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>PyTorch</span><span>BERT fine-tuning</span><span>ONNX</span><span>MLflow</span><span>RAG</span><span>LangChain</span><span>FastAPI</span><span>Docker</span><span>PostgreSQL · pgvector</span><span>MongoDB</span><span>Azure</span><span>Whisper</span><span>Angular</span><span>Next.js</span><span>React Native</span><span>TypeScript</span><span>Python</span>
-  </div>
-</aside>
-
-<!-- CIFRAS -->
-<aside class="stats" aria-label="Cifras clave">
-  <div class="wrap">
-    <div class="stat reveal">
-      <strong>1,2&hairsp;M+</strong>
-      <span data-lang="es">registros procesados en un solo pipeline de datos</span>
-      <span data-lang="en">records processed in a single data pipeline</span>
-    </div>
-    <div class="stat reveal">
-      <strong>7</strong>
-      <span data-lang="es">servicios orquestados con Docker Compose en mi mayor proyecto</span>
-      <span data-lang="en">services orchestrated with Docker Compose in my largest project</span>
-    </div>
-    <div class="stat reveal">
-      <strong>5</strong>
-      <span data-lang="es">proyectos de extremo a extremo: del dato crudo a la interfaz</span>
-      <span data-lang="en">end-to-end projects: from raw data to interface</span>
-    </div>
-  </div>
-</aside>
 
 <!-- PROYECTOS -->
 <section id="proyectos" aria-labelledby="projects-title">
   <div class="wrap">
-    <header class="section-head reveal">
-      <span class="label"><span data-lang="es">Proyectos seleccionados</span><span data-lang="en">Selected work</span></span>
-      <h2 id="projects-title">
-        <span data-lang="es">Cinco proyectos, todo el ciclo de vida del ML.</span>
-        <span data-lang="en">Five projects, the entire ML lifecycle.</span>
-      </h2>
-      <p>
-        <span data-lang="es">Ordenados por alcance técnico. Cada uno cubre ingeniería de datos, modelado, despliegue e interfaz.</span>
-        <span data-lang="en">Ordered by technical scope. Each one covers data engineering, modeling, deployment and interface.</span>
-      </p>
+    <header class="section-head">
+      <h2 id="projects-title"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></h2>
+      <p><span data-lang="es">Cinco proyectos, ordenados por alcance técnico. Cada esquema sigue los datos de la entrada al resultado; en azul, el modelo o algoritmo que decide.</span><span data-lang="en">Five projects, ordered by technical scope. Each diagram follows the data from input to result; the model or algorithm that decides is in blue.</span></p>
     </header>
     <!-- 01 · Argos -->
-    <article class="project reveal" aria-labelledby="p1-title">
+    <article class="project" aria-labelledby="p1-title">
       <div>
-        <p class="project-id"><span class="project-num">01</span>
-          <span class="project-cat">NLP · MLOps</span>
-        </p>
-        <h3 id="p1-title">Argos · Bene Gesserit
-          <small data-lang="es">Clasificación multilabel de crónicas históricas</small>
-          <small data-lang="en">Multilabel classification of historical chronicles</small>
-        </h3>
-        <p class="project-role">
-          <strong><span data-lang="es">Rol</span><span data-lang="en">Role</span></strong> —
-          <span data-lang="es">diseño y desarrollo end-to-end: arquitectura, entrenamiento, API de inferencia y frontend.</span>
-          <span data-lang="en">end-to-end design and development: architecture, training, inference API and frontend.</span>
-        </p>
+        <h3 id="p1-title">Argos · Bene Gesserit</h3>
+        <p class="sub"><span data-lang="es">Clasificación multilabel de crónicas históricas</span><span data-lang="en">Multilabel classification of historical chronicles</span></p>
       </div>
-      <div class="project-body">
-        <p>
+      <p class="summary">
           <span data-lang="es">Plataforma MLOps completa que clasifica crónicas históricas en cinco categorías mediante fine-tuning de un BERT en español exportado a ONNX, con tracking de experimentos en MLflow, etiquetado asistido con revisión humana y un pipeline de audio que transcribe con Whisper y reutiliza el mismo clasificador.</span>
           <span data-lang="en">Complete MLOps platform classifying historical chronicles into five categories through fine-tuning of a Spanish BERT exported to ONNX, with MLflow experiment tracking, human-in-the-loop assisted labeling and an audio pipeline that transcribes with Whisper and reuses the same classifier.</span>
-        </p>
+      </p>
+      <ol class="flow">
+        <li><span data-lang="es">PDF o audio</span><span data-lang="en">PDF or audio</span></li>
+        <li><span data-lang="es">Whisper transcribe el audio</span><span data-lang="en">Whisper transcribes the audio</span></li>
+        <li><span data-lang="es">División en fragmentos</span><span data-lang="en">Split into chunks</span></li>
+        <li class="model"><span data-lang="es">BERT en ONNX</span><span data-lang="en">BERT on ONNX</span></li>
+        <li><span data-lang="es">Cinco categorías con su confianza</span><span data-lang="en">Five categories with confidence</span></li>
+      </ol>
+      <dl class="meta">
+        <div><dt><span data-lang="es">Mi parte</span><span data-lang="en">My part</span></dt><dd><span data-lang="es">Diseño y desarrollo end-to-end: arquitectura, entrenamiento, API de inferencia y frontend.</span><span data-lang="en">End-to-end design and development: architecture, training, inference API and frontend.</span></dd></div>
+        <div><dt><span data-lang="es">Tecnologías</span><span data-lang="en">Stack</span></dt><dd>PyTorch, BERT, ONNX, MLflow, Whisper, FastAPI, NestJS, Next.js, PostgreSQL, Docker</dd></div>
+      </dl>
         <ul class="results">
           <li>
             <span data-lang="es"><strong>Siete servicios orquestados con Docker Compose:</strong> Next.js 15, NestJS 11 (REST + SSE + BullMQ), microservicio Python de ML, PostgreSQL, Redis, MLflow y Adminer.</span>
@@ -480,31 +235,28 @@ h2{
             <span data-lang="en"><strong>Continuous dataset-improvement loop:</strong> exploratory analysis panel (class balance, co-occurrence, discriminant TF-IDF) and chunk-by-chunk review to retrain on validated data.</span>
           </li>
         </ul>
-        <p class="stack">PyTorch<i>/</i>BERT<i>/</i>ONNX<i>/</i>MLflow<i>/</i>Whisper<i>/</i>FastAPI<i>/</i>NestJS<i>/</i>Next.js<i>/</i>PostgreSQL<i>/</i>Docker</p>
-      </div>
     </article>
 
     <!-- 02 · Nora -->
-    <article class="project reveal" aria-labelledby="p2-title">
+    <article class="project" aria-labelledby="p2-title">
       <div>
-        <p class="project-id"><span class="project-num">02</span>
-          <span class="project-cat"><span data-lang="es">Agente LLM · RAG</span><span data-lang="en">LLM Agent · RAG</span></span>
-        </p>
-        <h3 id="p2-title">Nora
-          <small data-lang="es">Nutricionista y entrenadora personal con IA</small>
-          <small data-lang="en">AI nutritionist and personal trainer</small>
-        </h3>
-        <p class="project-role">
-          <strong><span data-lang="es">Rol</span><span data-lang="en">Role</span></strong> —
-          <span data-lang="es">desarrollo completo: backend async, integración LLM/RAG y app móvil multiplataforma.</span>
-          <span data-lang="en">full development: async backend, LLM/RAG integration and cross-platform mobile app.</span>
-        </p>
+        <h3 id="p2-title">Nora</h3>
+        <p class="sub"><span data-lang="es">Nutricionista y entrenadora personal con IA</span><span data-lang="en">AI nutritionist and personal trainer</span></p>
       </div>
-      <div class="project-body">
-        <p>
+      <p class="summary">
           <span data-lang="es">App móvil de salud con un agente que analiza fotos de comida con visión multimodal, calcula macros, genera planes de comida y rutinas personalizadas, y conversa por streaming con memoria a largo plazo del usuario.</span>
           <span data-lang="en">Mobile health app with an agent that analyzes food photos with multimodal vision, computes macros, generates personalized meal plans and routines, and chats via streaming with long-term user memory.</span>
-        </p>
+      </p>
+      <ol class="flow">
+        <li><span data-lang="es">Foto de la comida</span><span data-lang="en">Food photo</span></li>
+        <li class="model"><span data-lang="es">Visión LLM: alimentos y gramos</span><span data-lang="en">LLM vision: foods and grams</span></li>
+        <li><span data-lang="es">OpenFoodFacts, USDA y estimación LLM</span><span data-lang="en">OpenFoodFacts, USDA and LLM estimate</span></li>
+        <li><span data-lang="es">Macros con confianza por alimento</span><span data-lang="en">Macros with per-food confidence</span></li>
+      </ol>
+      <dl class="meta">
+        <div><dt><span data-lang="es">Mi parte</span><span data-lang="en">My part</span></dt><dd><span data-lang="es">Desarrollo completo: backend async, integración LLM/RAG y app móvil multiplataforma.</span><span data-lang="en">Full development: async backend, LLM/RAG integration and cross-platform mobile app.</span></dd></div>
+        <div><dt><span data-lang="es">Tecnologías</span><span data-lang="en">Stack</span></dt><dd>Gemini 2.5, RAG, pgvector, FastAPI, Supabase, React Native, Expo, TypeScript</dd></div>
+      </dl>
         <ul class="results">
           <li>
             <span data-lang="es"><strong>Pipeline foto → macros en cascada:</strong> visión LLM identifica alimentos y gramos; el enriquecimiento consulta OpenFoodFacts, USDA y estimación LLM en paralelo, con confianza por alimento.</span>
@@ -519,35 +271,34 @@ h2{
             <span data-lang="en"><strong>Complete product:</strong> TDEE calculation with dynamic targets, workout sessions with per-set progress, streaks and daily adherence. Strict TypeScript on the client.</span>
           </li>
         </ul>
-        <p class="stack">Gemini 2.5<i>/</i>RAG<i>/</i>pgvector<i>/</i>FastAPI<i>/</i>Supabase<i>/</i>React Native<i>/</i>Expo<i>/</i>TypeScript</p>
-      </div>
     </article>
 
     <!-- 03 · SoundWave -->
-    <article class="project reveal" aria-labelledby="p3-title">
+    <article class="project" aria-labelledby="p3-title">
       <div>
-        <p class="project-id"><span class="project-num">03</span>
-          <span class="project-cat"><span data-lang="es">Recomendación · Big Data</span><span data-lang="en">Recommenders · Big Data</span></span>
-        </p>
-        <h3 id="p3-title">SoundWave
-          <small data-lang="es">Recomendador musical por emoción</small>
-          <small data-lang="en">Emotion-based music recommender</small>
-        </h3>
-        <p class="project-role">
-          <strong><span data-lang="es">Rol</span><span data-lang="en">Role</span></strong> —
-          <span data-lang="es">ingeniería de datos, motor de recomendación, API y frontend.</span>
-          <span data-lang="en">data engineering, recommendation engine, API and frontend.</span>
-        </p>
+        <h3 id="p3-title">SoundWave</h3>
+        <p class="sub"><span data-lang="es">Recomendador musical por emoción</span><span data-lang="en">Emotion-based music recommender</span></p>
       </div>
-      <div class="project-body">
-        <p>
+      <p class="summary">
           <span data-lang="es">Sistema que clasifica más de 1,2 millones de canciones de Spotify por emoción a partir de sus audio features y recomienda por similitud coseno, con SPA en Angular y login OAuth de Spotify.</span>
           <span data-lang="en">System that classifies over 1.2 million Spotify songs by emotion from their audio features and recommends via cosine similarity, with an Angular SPA and Spotify OAuth login.</span>
-        </p>
+      </p>
+      <ol class="flow">
+        <li><span data-lang="es">1.204.022 canciones</span><span data-lang="en">1,204,022 songs</span></li>
+        <li><span data-lang="es">Limpieza y deduplicación</span><span data-lang="en">Cleaning and deduplication</span></li>
+        <li><span data-lang="es">Clasificación por emoción</span><span data-lang="en">Emotion classification</span></li>
+        <li><span data-lang="es">MongoDB indexado</span><span data-lang="en">Indexed MongoDB</span></li>
+        <li class="model"><span data-lang="es">Similitud coseno</span><span data-lang="en">Cosine similarity</span></li>
+        <li><span data-lang="es">Canciones recomendadas</span><span data-lang="en">Recommended songs</span></li>
+      </ol>
+      <dl class="meta">
+        <div><dt><span data-lang="es">Mi parte</span><span data-lang="en">My part</span></dt><dd><span data-lang="es">Ingeniería de datos, motor de recomendación, API y frontend.</span><span data-lang="en">Data engineering, recommendation engine, API and frontend.</span></dd></div>
+        <div><dt><span data-lang="es">Tecnologías</span><span data-lang="en">Stack</span></dt><dd>Python, Pandas, MongoDB, FastAPI, Angular 21, OAuth PKCE, Docker, MkDocs</dd></div>
+      </dl>
         <ul class="results">
           <li>
-            <span data-lang="es"><strong>Ingesta de 1.204.022 canciones</strong> — limpieza, deduplicación y clasificación emocional sobre energy, valence, danceability, tempo y acousticness — en ~30–60 segundos.</span>
-            <span data-lang="en"><strong>Ingestion of 1,204,022 songs</strong> — cleaning, deduplication and emotion classification over energy, valence, danceability, tempo and acousticness — in ~30–60 seconds.</span>
+            <span data-lang="es"><strong>Ingesta de 1.204.022 canciones</strong> en ~30–60 segundos: limpieza, deduplicación y clasificación emocional sobre energy, valence, danceability, tempo y acousticness.</span>
+            <span data-lang="en"><strong>Ingestion of 1,204,022 songs</strong> in ~30–60 seconds: cleaning, deduplication and emotion classification over energy, valence, danceability, tempo and acousticness.</span>
           </li>
           <li>
             <span data-lang="es"><strong>MongoDB dockerizado e indexado por emoción</strong> para servir el motor de similitud coseno con latencia interactiva desde FastAPI.</span>
@@ -558,31 +309,29 @@ h2{
             <span data-lang="en"><strong>OAuth 2.0 with PKCE</strong> against the Spotify API without exposing client secrets, plus local authentication. Technical documentation with MkDocs.</span>
           </li>
         </ul>
-        <p class="stack">Python<i>/</i>Pandas<i>/</i>MongoDB<i>/</i>FastAPI<i>/</i>Angular 21<i>/</i>OAuth PKCE<i>/</i>Docker<i>/</i>MkDocs</p>
-      </div>
     </article>
 
     <!-- 04 · Transport Logistics -->
-    <article class="project reveal" aria-labelledby="p4-title">
+    <article class="project" aria-labelledby="p4-title">
       <div>
-        <p class="project-id"><span class="project-num">04</span>
-          <span class="project-cat"><span data-lang="es">Optimización · Datos</span><span data-lang="en">Optimization · Data</span></span>
-        </p>
-        <h3 id="p4-title">Transport Logistics
-          <small data-lang="es">IA para distribución de mercancías perecederas</small>
-          <small data-lang="en">AI for perishable goods distribution</small>
-        </h3>
-        <p class="project-role">
-          <strong><span data-lang="es">Rol</span><span data-lang="en">Role</span></strong> —
-          <span data-lang="es">pipeline de datos completo y modelos de optimización de rutas.</span>
-          <span data-lang="en">complete data pipeline and route-optimization models.</span>
-        </p>
+        <h3 id="p4-title">Transport Logistics</h3>
+        <p class="sub"><span data-lang="es">IA para distribución de mercancías perecederas</span><span data-lang="en">AI for perishable goods distribution</span></p>
       </div>
-      <div class="project-body">
-        <p>
+      <p class="summary">
           <span data-lang="es">Plataforma de planificación de rutas donde el tiempo de entrega es crítico: un pipeline modular prepara los datos logísticos y modelos de optimización planifican las entregas, servidos vía API a un frontend Angular.</span>
           <span data-lang="en">Route-planning platform where delivery time is critical: a modular pipeline prepares the logistics data and optimization models plan deliveries, served via API to an Angular frontend.</span>
-        </p>
+      </p>
+      <ol class="flow">
+        <li><span data-lang="es">Datos logísticos</span><span data-lang="en">Logistics data</span></li>
+        <li><span data-lang="es">Diagnóstico y limpieza</span><span data-lang="en">Diagnostics and cleaning</span></li>
+        <li><span data-lang="es">Coordenadas, distancias y tiempos</span><span data-lang="en">Coordinates, distances and times</span></li>
+        <li class="model"><span data-lang="es">Optimización de rutas</span><span data-lang="en">Route optimization</span></li>
+        <li><span data-lang="es">Plan de entregas</span><span data-lang="en">Delivery plan</span></li>
+      </ol>
+      <dl class="meta">
+        <div><dt><span data-lang="es">Mi parte</span><span data-lang="en">My part</span></dt><dd><span data-lang="es">Pipeline de datos completo y modelos de optimización de rutas.</span><span data-lang="en">Complete data pipeline and route-optimization models.</span></dd></div>
+        <div><dt><span data-lang="es">Tecnologías</span><span data-lang="en">Stack</span></dt><dd>Python, Pandas, <span data-lang="es">Heurísticas de rutas</span><span data-lang="en">Routing heuristics</span>, Geocoding, Angular, REST</dd></div>
+      </dl>
         <ul class="results">
           <li>
             <span data-lang="es"><strong>Pipeline en seis etapas</strong> con scripts de responsabilidad única: descarga, diagnóstico de calidad, limpieza, imputación y enriquecimiento con coordenadas, distancias y tiempos de entrega.</span>
@@ -597,31 +346,29 @@ h2{
             <span data-lang="en"><strong>Automated verification</strong> of dates and delivery consistency integrated into the flow before serving the API.</span>
           </li>
         </ul>
-        <p class="stack">Python<i>/</i>Pandas<i>/</i><span data-lang="es">Heurísticas de rutas</span><span data-lang="en">Routing heuristics</span><i>/</i>Geocoding<i>/</i>Angular<i>/</i>REST</p>
-      </div>
     </article>
 
     <!-- 05 · Voley -->
-    <article class="project reveal" aria-labelledby="p5-title">
+    <article class="project" aria-labelledby="p5-title">
       <div>
-        <p class="project-id"><span class="project-num">05</span>
-          <span class="project-cat"><span data-lang="es">ML predictivo · ETL</span><span data-lang="en">Predictive ML · ETL</span></span>
-        </p>
-        <h3 id="p5-title">Voley Beach Coach
-          <small data-lang="es">Predicción meteorológica y coach táctico</small>
-          <small data-lang="en">Weather prediction and tactical coaching</small>
-        </h3>
-        <p class="project-role">
-          <strong><span data-lang="es">Rol</span><span data-lang="en">Role</span></strong> —
-          <span data-lang="es">ETL, entrenamiento de los tres modelos, lógica de decisión y aplicación web.</span>
-          <span data-lang="en">ETL, training of the three models, decision logic and web app.</span>
-        </p>
+        <h3 id="p5-title">Voley Beach Coach</h3>
+        <p class="sub"><span data-lang="es">Predicción meteorológica y coach táctico</span><span data-lang="en">Weather prediction and tactical coaching</span></p>
       </div>
-      <div class="project-body">
-        <p>
+      <p class="summary">
           <span data-lang="es">Sistema que predice si las condiciones permiten jugar a vóley playa y ejerce de entrenador: tres modelos de ML alimentados por un ETL meteorológico, un veredicto de jugabilidad y consejos tácticos adaptados a las condiciones.</span>
           <span data-lang="en">System that predicts whether conditions allow beach volleyball and acts as a coach: three ML models fed by a weather ETL, a playability verdict and tactical advice adapted to conditions.</span>
-        </p>
+      </p>
+      <ol class="flow">
+        <li><span data-lang="es">Observaciones horarias</span><span data-lang="en">Hourly observations</span></li>
+        <li><span data-lang="es">ETL a datos diarios</span><span data-lang="en">ETL to daily data</span></li>
+        <li class="model"><span data-lang="es">Modelos de lluvia, viento y temperatura</span><span data-lang="en">Rain, wind and temperature models</span></li>
+        <li><span data-lang="es">Reglas por nivel</span><span data-lang="en">Per-level rules</span></li>
+        <li><span data-lang="es">Veredicto y consejos tácticos</span><span data-lang="en">Verdict and tactical advice</span></li>
+      </ol>
+      <dl class="meta">
+        <div><dt><span data-lang="es">Mi parte</span><span data-lang="en">My part</span></dt><dd><span data-lang="es">ETL, entrenamiento de los tres modelos, lógica de decisión y aplicación web.</span><span data-lang="en">ETL, training of the three models, decision logic and web app.</span></dd></div>
+        <div><dt><span data-lang="es">Tecnologías</span><span data-lang="en">Stack</span></dt><dd>Python, scikit-learn, Pandas, FastAPI, Angular 21, ETL</dd></div>
+      </dl>
         <ul class="results">
           <li>
             <span data-lang="es"><strong>Tres modelos especializados</strong> (lluvia, viento, temperatura) combinados por una capa de reglas que emite un veredicto claro de jugabilidad por nivel.</span>
@@ -636,42 +383,22 @@ h2{
             <span data-lang="en"><strong>Domain layer:</strong> the coach translates numeric predictions into actionable tactical advice prioritized by severity.</span>
           </li>
         </ul>
-        <p class="stack">Python<i>/</i>scikit-learn<i>/</i>Pandas<i>/</i>FastAPI<i>/</i>Angular 21<i>/</i>ETL</p>
-      </div>
     </article>
   </div>
 </section>
-<!-- CIERRE -->
-<section class="closing" aria-labelledby="closing-title">
-  <div class="wrap reveal">
-    <h2 id="closing-title" hidden>
-      <span data-lang="es">Resumen</span><span data-lang="en">Summary</span>
-    </h2>
-    <blockquote>
-      <span data-lang="es">Entreno, evalúo y despliego <em>modelos de machine learning</em> de principio a fin. Mi base en cloud no es mi enfoque, es lo que me permite llevarlos a producción.</span>
-      <span data-lang="en">I train, evaluate and deploy <em>machine learning models</em> end to end. My cloud background isn't my focus, it's what lets me take them to production.</span>
-    </blockquote>
-    <footer>
-      <span data-lang="es">Máster en IA y Big Data (STUCOM, 2025–2026) · Administrador de sistemas cloud en AWERTY, Barcelona · Azure, AWS, DevOps · Español y catalán nativos, inglés C1.</span>
-      <span data-lang="en">Master's in AI &amp; Big Data (STUCOM, 2025–2026) · Cloud systems administrator at AWERTY, Barcelona · Azure, AWS, DevOps · Native Spanish &amp; Catalan, C1 English.</span>
-    </footer>
-  </div>
-</section>
-
 <!-- CONTACTO -->
 <section class="contact" id="contacto" aria-labelledby="contact-title">
-  <div class="wrap reveal">
-    <span class="label"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></span>
+  <div class="wrap">
     <h2 id="contact-title">
       <span data-lang="es">Busco mi primera oportunidad en Machine Learning.</span>
       <span data-lang="en">Looking for my first opportunity in Machine Learning.</span>
     </h2>
-    <a class="contact-mail u-line" href="mailto:m.serrano21529@gmail.com">m.serrano21529@gmail.com</a>
-    <div class="contact-meta">
-      <a class="u-line" href="https://linkedin.com/in/marcosserranoj" rel="noopener">LinkedIn</a>
-      <a class="u-line" href="https://github.com/msj57" rel="noopener">GitHub</a>
-      <span>Barcelona, <span data-lang="es">España</span><span data-lang="en">Spain</span></span>
-    </div>
+    <p><span data-lang="es">Estoy en Barcelona. Escríbeme por correo o por LinkedIn.</span><span data-lang="en">I am based in Barcelona. Reach me by email or on LinkedIn.</span></p>
+    <a class="contact-mail" href="mailto:m.serrano21529@gmail.com">m.serrano21529@gmail.com</a>
+    <ul>
+      <li><a href="https://linkedin.com/in/marcosserranoj" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/msj57" rel="noopener">GitHub</a></li>
+    </ul>
   </div>
 </section>
 </main>
@@ -679,10 +406,6 @@ h2{
 <footer class="site-footer">
   <div class="wrap">
     <p>© <time datetime="2026">2026</time> Marcos Serrano</p>
-    <p>
-      <span data-lang="es">HTML, CSS y JS — sin frameworks</span>
-      <span data-lang="en">HTML, CSS &amp; JS — no frameworks</span>
-    </p>
   </div>
 </footer>
 
@@ -692,15 +415,17 @@ h2{
 
   /* i18n */
   var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
   document.getElementById("langToggle").addEventListener("click", function(){
-    var loc = root.getAttribute("data-locale") === "es" ? "en" : "es";
-    root.setAttribute("data-locale", loc);
-    root.setAttribute("lang", loc);
-    try { localStorage.setItem("locale", loc); } catch(e){}
+    setLocale(root.getAttribute("data-locale") === "es" ? "en" : "es");
   });
   function setLocale(loc){
     root.setAttribute("data-locale", loc);
     root.setAttribute("lang", loc);
+    document.querySelector(".site-nav").setAttribute("aria-label", loc === "es" ? "Navegación principal" : "Main navigation");
+    var label = loc === "es" ? "Cambiar tema" : "Toggle theme";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.title = label;
     try { localStorage.setItem("locale", loc); } catch(e){}
   }
   // Prioridad: ?lang= en la URL  >  localStorage
@@ -714,40 +439,12 @@ h2{
     } catch(e){}
   }
 
-  /* Tema nocturno */
-  function setTheme(t){
-    root.setAttribute("data-theme", t);
-    try { localStorage.setItem("theme", t); } catch(e){}
-  }
-  (function initTheme(){
-    var saved = null;
-    try { saved = localStorage.getItem("theme"); } catch(e){}
-    if (saved === "dark" || saved === "light") { setTheme(saved); }
-    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) { setTheme("dark"); }
-  })();
-  var themeBtn = document.getElementById("themeToggle");
-  if (themeBtn) themeBtn.addEventListener("click", function(){
+  /* Tema: solo se guarda cuando se elige a mano */
+  themeBtn.addEventListener("click", function(){
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    setTheme(next);
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch(e){}
   });
-
-  /* Marquee: duplicar el contenido para bucle continuo */
-  var track = document.getElementById("marqueeTrack");
-  track.innerHTML += track.innerHTML;
-
-  /* Reveal — IntersectionObserver, solo opacity/transform */
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var items = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    items.forEach(function(el){ el.classList.add("is-visible"); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
-  items.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
